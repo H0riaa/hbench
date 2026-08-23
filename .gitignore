@@ -1,2 +1,10 @@
+<<<<<<< HEAD
 build/
 .vscode/
+=======
+a.out
+*.o
+*.exe
+results.json
+build*/
+>>>>>>> dc1b3d3 (added Perfetto tracing support)

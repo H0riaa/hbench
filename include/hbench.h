@@ -14,11 +14,21 @@
     h.stop(name);                                                                                  \
     }
 
+struct trace_event
+{
+    long long timestamp;
+    long long duration;
+};
+
 class timer
 {
   private:
     std::map<std::string, std::chrono::high_resolution_clock::time_point> startTimes;
     std::map<std::string, std::vector<long long>> results;
+    std::map<std::string, std::vector<trace_event>> traceResults;
+    std::chrono::high_resolution_clock::time_point traceStart;
+
+    bool traceStarted = false;
 
   public:
     void start(const std::string &name = "manual");
