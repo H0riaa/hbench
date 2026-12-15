@@ -2,6 +2,8 @@
 #include "json.hpp"
 #include <cstdlib>
 #include <iostream>
+#include <thread>
+#include <vector>
 
 void test()
 {
@@ -50,7 +52,6 @@ int main()
     HBENCH([&]() { test2(g); });
 
     HBENCH([&]() { test3(5, 10000); });
-
     {
         scope_timer t("scope");
         int q = 0;
@@ -60,6 +61,25 @@ int main()
         }
     }
 
+    std::vector<std::thread> workers;
+    for (int t = 0; t < 4; t++)
+    {
+        workers.emplace_back(
+            [&]()
+            {
+                for (int i = 0; i < 100; i++)
+                {
+                    scope_timer s("thread test");
+                    test2(g);
+                }
+            });
+    }
+    for (auto &w : workers)
+    {
+        w.join();
+    }
+
+    
     h.report();
 
     return 0;
