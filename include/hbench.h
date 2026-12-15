@@ -2,7 +2,9 @@
 #include <chrono>
 #include <iostream>
 #include <map>
+#include <mutex>
 #include <string>
+#include <thread>
 #include <vector>
 
 #define HBENCH(func) h.time(func, #func)
@@ -18,13 +20,18 @@ struct trace_event
 {
     long long timestamp;
     long long duration;
+    int tid;
 };
 
 class timer
 {
   private:
-    std::map<std::string, std::chrono::high_resolution_clock::time_point> startTimes;
+    std::map<std::pair<std::thread::id, std::string>,
+             std::chrono::high_resolution_clock::time_point>
+        startTimes;
     std::map<std::string, std::vector<long long>> results;
+    std::map<std::thread::id, int> threadIds;
+    std::mutex m;
     std::map<std::string, std::vector<trace_event>> traceResults;
     std::chrono::high_resolution_clock::time_point traceStart;
 
