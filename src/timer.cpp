@@ -25,7 +25,7 @@ void timer::stop(const std::string &name)
     auto start = start_times.at({id, name});
     if (thread_ids.count(id) == 0)
     {
-        int next = thread_ids.size() + 1;
+        int next = static_cast<int>(thread_ids.size()) + 1;
         thread_ids[id] = next;
     }
     int tid = thread_ids[id];

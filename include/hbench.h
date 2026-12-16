@@ -61,9 +61,9 @@ class scope_timer
     std::string name;
 
   public:
-    scope_timer(const std::string &timerName = "manual")
+    scope_timer(const std::string &timer_name = "manual")
     {
-        name = timerName;
+        name = timer_name;
         h.start(name);
     }
     ~scope_timer() { h.stop(name); }
