@@ -35,13 +35,13 @@ int main()
 {
     HBENCH(test);
 
-    HBENCH([]() { test2(100000);  });
+    HBENCH([]() { test2(100000); });
 
     HBENCH([]() { test3(5, 10000); });
     {
         scope_timer t("scope");
         int q = 0;
-        for(int i = 0; i < 1000; i++)
+        for (int i = 0; i < 1000; i++)
         {
             for (int i = 0; i < 100000; i++)
             {
@@ -70,8 +70,7 @@ int main()
         w.join();
     }
 
-    
-    h.report();
+    h.report("results.json");
 
     return 0;
 }

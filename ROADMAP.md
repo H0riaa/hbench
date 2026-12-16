@@ -6,15 +6,15 @@ Next steps for hbench, in the order I'd do them. Each item is meant to be one sm
 
 - [x] **`HSTART` / `HSTOP`**: they hide a `for` loop that runs the block 1000 times, they break if the names don't match, and they can't be nested safely. `scoped` covers the same need with no hidden loop.
 - [x] **Default name `"manual"`** on `start()` / `stop()` / `scope_timer`: an unnamed zone is useless in the trace. Make the name required.
-- [ ] **`results` map**: filled in `stop()` and never read. Either remove it or use it for console statistics (see 3).
-- [ ] **Unused includes** in `hbench.h`: `<algorithm>`, `<iostream>`.
-- [ ] **`.vscode/settings.json`** is tracked even though `.vscode/` is in `.gitignore`: `git rm --cached -r .vscode`.
+- [x] **`results` map**: filled in `stop()` and never read. Either remove it or use it for console statistics (see 3).
+- [x] **Unused includes** in `hbench.h`: `<algorithm>`, `<iostream>`.
+- [x] **`.vscode/settings.json`** is tracked even though `.vscode/` is in `.gitignore`: `git rm --cached -r .vscode`.
 
 ## 2. Change
 
 - [ ] **Rename `scope_timer` to `scoped`**, inside a `hbench` namespace: `hbench::scoped z("load");`.
   A bare `scoped` in the global namespace is too generic and will collide with user code.
-- [ ] **Move everything into `namespace hbench`**, including the global `h` (e.g. `hbench::profiler()`). Right now `h`, `timer` and `trace_event` are global names.
+- [ ] **Move everything into `namespace hbench`**, including the global `h` (e.g. `hbench::profiler()`). Right now `h`, `timer` and `trace_event` are global names.da
 - [ ] **Add `#pragma once`** to `hbench.h`.
 - [ ] **`steady_clock` + nanoseconds** instead of `high_resolution_clock` + microseconds.
   `steady_clock` never goes backwards. Anything under 1 µs currently shows as `0`. Write `ts` / `dur` as `ns / 1000.0`.

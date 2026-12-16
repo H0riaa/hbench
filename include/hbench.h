@@ -1,3 +1,4 @@
+#pragma once
 #include <chrono>
 #include <map>
 #include <mutex>
@@ -44,7 +45,7 @@ class timer
             stop(name);
         }
     }
-    void report();
+    void report(const std::string &path);
 };
 extern timer h;
 class scope_timer
@@ -53,7 +54,7 @@ class scope_timer
     std::string name;
 
   public:
-    scope_timer(const std::string &timer_name)
+    explicit scope_timer(const std::string &timer_name)
     {
         name = timer_name;
         h.start(name);

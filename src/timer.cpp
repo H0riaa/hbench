@@ -1,6 +1,7 @@
 #include "hbench.h"
 #include "json.hpp"
 #include <fstream>
+#include <iostream>
 
 using json = nlohmann::ordered_json;
 
@@ -40,7 +41,7 @@ void timer::stop(const std::string &name)
     trace_results[name].push_back({timestamp, duration, tid});
 }
 
-void timer::report()
+void timer::report(const std::string &path)
 {
     json j;
     j["traceEvents"] = json::array();
@@ -61,6 +62,11 @@ void timer::report()
         }
     }
 
-    std::ofstream output_file("results.json");
+    std::ofstream output_file(path);
+    if (!output_file.is_open())
+    {
+        std::cerr << "hbench: could not open " << path << "\n";
+        return;
+    }
     output_file << j.dump(4);
 }
