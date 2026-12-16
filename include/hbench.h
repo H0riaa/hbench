@@ -20,7 +20,6 @@ class timer
     std::map<std::pair<std::thread::id, std::string>,
              std::chrono::high_resolution_clock::time_point>
         start_times;
-    std::map<std::string, std::vector<long long>> results;
     std::map<std::thread::id, int> thread_ids;
     std::mutex m;
     std::map<std::string, std::vector<trace_event>> trace_results;

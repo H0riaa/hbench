@@ -30,14 +30,13 @@ void timer::stop(const std::string &name)
     }
     int tid = thread_ids[id];
     auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
-    results[name].push_back(duration);
     auto timestamp =
         std::chrono::duration_cast<std::chrono::microseconds>(start - trace_start).count();
-        if(trace_results.count(name) == 0)
-        {
-            trace_results[name] = std::vector<trace_event>();
-            trace_results[name].reserve(1000);
-        }
+    if (trace_results.count(name) == 0)
+    {
+        trace_results[name] = std::vector<trace_event>();
+        trace_results[name].reserve(1000);
+    }
     trace_results[name].push_back({timestamp, duration, tid});
 }
 

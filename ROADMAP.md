@@ -4,8 +4,8 @@ Next steps for hbench, in the order I'd do them. Each item is meant to be one sm
 
 ## 1. Remove
 
-- [ ] **`HSTART` / `HSTOP`**: they hide a `for` loop that runs the block 1000 times, they break if the names don't match, and they can't be nested safely. `scoped` covers the same need with no hidden loop.
-- [ ] **Default name `"manual"`** on `start()` / `stop()` / `scope_timer`: an unnamed zone is useless in the trace. Make the name required.
+- [x] **`HSTART` / `HSTOP`**: they hide a `for` loop that runs the block 1000 times, they break if the names don't match, and they can't be nested safely. `scoped` covers the same need with no hidden loop.
+- [x] **Default name `"manual"`** on `start()` / `stop()` / `scope_timer`: an unnamed zone is useless in the trace. Make the name required.
 - [ ] **`results` map**: filled in `stop()` and never read. Either remove it or use it for console statistics (see 3).
 - [ ] **Unused includes** in `hbench.h`: `<algorithm>`, `<iostream>`.
 - [ ] **`.vscode/settings.json`** is tracked even though `.vscode/` is in `.gitignore`: `git rm --cached -r .vscode`.
