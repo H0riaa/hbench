@@ -28,8 +28,8 @@ class timer
     bool trace_started = false;
 
   public:
-    void start(const std::string &name = "manual");
-    void stop(const std::string &name = "manual");
+    void start(const std::string &name);
+    void stop(const std::string &name);
     template <typename Func> void time(Func func, const std::string &name)
     {
         const int warmup = 100;
@@ -53,7 +53,7 @@ class scope_timer
     std::string name;
 
   public:
-    scope_timer(const std::string &timer_name = "manual")
+    scope_timer(const std::string &timer_name)
     {
         name = timer_name;
         h.start(name);
