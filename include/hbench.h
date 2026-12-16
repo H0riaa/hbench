@@ -1,6 +1,4 @@
-#include <algorithm>
 #include <chrono>
-#include <iostream>
 #include <map>
 #include <mutex>
 #include <string>
@@ -28,14 +26,14 @@ class timer
   private:
     std::map<std::pair<std::thread::id, std::string>,
              std::chrono::high_resolution_clock::time_point>
-        startTimes;
+        start_times;
     std::map<std::string, std::vector<long long>> results;
-    std::map<std::thread::id, int> threadIds;
+    std::map<std::thread::id, int> thread_ids;
     std::mutex m;
-    std::map<std::string, std::vector<trace_event>> traceResults;
-    std::chrono::high_resolution_clock::time_point traceStart;
+    std::map<std::string, std::vector<trace_event>> trace_results;
+    std::chrono::high_resolution_clock::time_point trace_start;
 
-    bool traceStarted = false;
+    bool trace_started = false;
 
   public:
     void start(const std::string &name = "manual");

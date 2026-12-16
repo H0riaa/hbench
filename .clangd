@@ -1,0 +1,60 @@
+# clangd configuration for hbench
+# Docs: https://clangd.llvm.org/config  |  Checks: https://clang.llvm.org/extra/clang-tidy/checks/list.html
+# Formatting is handled separately by .clang-format.
+
+CompileFlags:
+  # clangd reads build/compile_commands.json for the real flags
+  # (generate it with: cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON).
+  CompilationDatabase: build
+  # Extra compiler warnings, on top of whatever CMake passes.
+  Add: [-std=c++17, -Wall, -Wextra, -Wpedantic]
+
+Diagnostics:
+  # Warn about #includes that nothing in the file uses.
+  UnusedIncludes: Strict
+  ClangTidy:
+    Add:
+      # Naming style used in this repo (see CheckOptions below).
+      - readability-identifier-naming
+      # The repo always uses braces, even for one-line bodies.
+      - readability-braces-around-statements
+      # Common real bugs: narrowing conversions, use-after-move, bad macros, ...
+      - bugprone-*
+      # Needless copies, e.g. passing std::string by value.
+      - performance-*
+      # Single-argument constructors should be `explicit`.
+      - google-explicit-constructor
+      - modernize-use-nullptr
+      - modernize-use-override
+    Remove:
+      # Too noisy for small examples like test3(int a, int b).
+      - bugprone-easily-swappable-parameters
+    # One style everywhere: snake_case, like the standard library (std::vector, push_back).
+    # Exceptions: MACROS are UPPER_CASE, template parameters are CamelCase,
+    # and private members end in "_" so they never clash with parameters or methods.
+    CheckOptions:
+      readability-identifier-naming.NamespaceCase: lower_case
+      readability-identifier-naming.ClassCase: lower_case
+      readability-identifier-naming.StructCase: lower_case
+      readability-identifier-naming.EnumCase: lower_case
+      readability-identifier-naming.EnumConstantCase: lower_case
+      readability-identifier-naming.TypeAliasCase: lower_case
+      readability-identifier-naming.TypedefCase: lower_case
+      readability-identifier-naming.FunctionCase: lower_case
+      readability-identifier-naming.MethodCase: lower_case
+      readability-identifier-naming.VariableCase: lower_case
+      readability-identifier-naming.ParameterCase: lower_case
+      readability-identifier-naming.MemberCase: lower_case
+      readability-identifier-naming.PrivateMemberCase: lower_case
+      readability-identifier-naming.ConstexprVariableCase: lower_case
+      readability-identifier-naming.TemplateParameterCase: CamelCase
+      readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+
+---
+# Third-party header: don't report its warnings.
+If:
+  PathMatch: include/json\.hpp
+Diagnostics:
+  Suppress: "*"
+  ClangTidy:
+    Remove: "*"
