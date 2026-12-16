@@ -35,29 +35,20 @@ int main()
 {
     HBENCH(test);
 
-    [[maybe_unused]] int y = 0;
-    int g = 1000000;
+    HBENCH([]() { test2(100000);  });
 
-    HSTART("manual")
-
-    for (int j = 0; j < 10000; j++)
-    {
-        y += rand();
-    }
-
-    HSTOP("manual")
-
-    HBENCH([&]() { test2(g); /* hhoria es smecher*/ });
-
-    HBENCH([&]() { test3(5, 10000); });
+    HBENCH([]() { test3(5, 10000); });
     {
         scope_timer t("scope");
         int q = 0;
-        for (int i = 0; i < 10000; i++)
+        for(int i = 0; i < 1000; i++)
         {
-            q += rand();
+            for (int i = 0; i < 100000; i++)
+            {
+                q += rand();
+            }
+            (void)q;
         }
-        (void)q;
     }
 
     std::vector<std::thread> workers;
@@ -70,7 +61,7 @@ int main()
                 for (int i = 0; i < 100; i++)
                 {
                     scope_timer s("thread test");
-                    test2(g);
+                    test2(100000);
                 }
             });
     }

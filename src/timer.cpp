@@ -44,7 +44,7 @@ void timer::stop(const std::string &name)
 void timer::report()
 {
     json j;
-    j["thread_events"] = json::array();
+    j["traceEvents"] = json::array();
     for (auto &pair : trace_results)
     {
         const std::string &name = pair.first;
@@ -58,7 +58,7 @@ void timer::report()
             thread_event["dur"] = event.duration;
             thread_event["pid"] = 1;
             thread_event["tid"] = event.tid;
-            j["thread_events"].push_back(thread_event);
+            j["traceEvents"].push_back(thread_event);
         }
     }
 

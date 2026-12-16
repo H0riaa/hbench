@@ -6,13 +6,6 @@
 #include <vector>
 
 #define HBENCH(func) h.time(func, #func)
-#define HSTART(name)                                                                               \
-    for (int i = 0; i < 1000; i++)                                                                 \
-    {                                                                                              \
-        h.start(name);
-#define HSTOP(name)                                                                                \
-    h.stop(name);                                                                                  \
-    }
 
 struct trace_event
 {
