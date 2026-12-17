@@ -68,5 +68,5 @@ void timer::report(const std::string &path)
         std::cerr << "hbench: could not open " << path << "\n";
         return;
     }
-    output_file << j.dump(4);
+    output_file << j.dump();
 }
