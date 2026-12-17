@@ -18,7 +18,7 @@ void timer::start(const std::string &name)
     }
     if (thread_ids.count(id) == 0)
     {
-        int next = thread_ids.size() + 1;
+        int next = static_cast<int>(thread_ids.size()) + 1;
         thread_ids[id] = next;
     }
     start_times[{id, name}] = now;
