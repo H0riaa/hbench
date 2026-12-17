@@ -9,13 +9,19 @@ timer h;
 void timer::start(const std::string &name)
 {
     auto now = std::chrono::high_resolution_clock::now();
+    auto id = std::this_thread::get_id();
     std::lock_guard<std::mutex> lock(m);
     if (!trace_started)
     {
         trace_start = now;
         trace_started = true;
     }
-    start_times[{std::this_thread::get_id(), name}] = now;
+    if (thread_ids.count(id) == 0)
+    {
+        int next = thread_ids.size() + 1;
+        thread_ids[id] = next;
+    }
+    start_times[{id, name}] = now;
 }
 
 void timer::stop(const std::string &name)
@@ -24,12 +30,7 @@ void timer::stop(const std::string &name)
     std::lock_guard<std::mutex> lock(m);
     auto id = std::this_thread::get_id();
     auto start = start_times.at({id, name});
-    if (thread_ids.count(id) == 0)
-    {
-        int next = static_cast<int>(thread_ids.size()) + 1;
-        thread_ids[id] = next;
-    }
-    int tid = thread_ids[id];
+    int tid = thread_ids.at(id);
     auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
     auto timestamp =
         std::chrono::duration_cast<std::chrono::microseconds>(start - trace_start).count();
