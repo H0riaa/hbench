@@ -1,4 +1,5 @@
 #pragma once
+#include "hbench.h"
 #include <chrono>
 #include <map>
 #include <mutex>
@@ -6,7 +7,10 @@
 #include <thread>
 #include <vector>
 
-#define HBENCH(func) h.time(func, #func)
+#define HBENCH(func) hbench::profiler().time(func, #func)
+
+namespace hbench
+{
 
 struct trace_event
 {
@@ -47,7 +51,7 @@ class timer
     }
     void report(const std::string &path);
 };
-extern timer h;
+timer &profiler();
 class scope_timer
 {
   private:
@@ -57,7 +61,8 @@ class scope_timer
     explicit scope_timer(const std::string &timer_name)
     {
         name = timer_name;
-        h.start(name);
+        profiler().start(name);
     }
-    ~scope_timer() { h.stop(name); }
+    ~scope_timer() { profiler().stop(name); }
 };
+} // namespace hbench

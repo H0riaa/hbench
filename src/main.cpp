@@ -39,7 +39,7 @@ int main()
 
     HBENCH([]() { test3(5, 10000); });
     {
-        scope_timer t("scope");
+        hbench::scope_timer t("scope");
         int q = 0;
         for (int i = 0; i < 1000; i++)
         {
@@ -60,7 +60,7 @@ int main()
             {
                 for (int i = 0; i < 100; i++)
                 {
-                    scope_timer s("thread test");
+                    hbench::scope_timer s("thread test");
                     test2(100000);
                 }
             });
@@ -70,7 +70,7 @@ int main()
         w.join();
     }
 
-    h.report("results.json");
+    hbench::profiler().report("results.json");
 
     return 0;
 }

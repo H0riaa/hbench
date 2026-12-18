@@ -5,7 +5,14 @@
 
 using json = nlohmann::ordered_json;
 
-timer h;
+namespace hbench
+{
+timer &profiler()
+{
+    static timer instance;
+    return instance;
+}
+
 void timer::start(const std::string &name)
 {
     auto now = std::chrono::high_resolution_clock::now();
@@ -71,3 +78,5 @@ void timer::report(const std::string &path)
     }
     output_file << j.dump();
 }
+
+} // namespace hbench
