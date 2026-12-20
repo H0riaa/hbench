@@ -14,21 +14,20 @@ namespace hbench
 
 struct trace_event
 {
-    long long timestamp;
-    long long duration;
-    int tid;
+    long long timestamp_ns;
+    long long duration_ns;
+    int tid_ns;
 };
 
 class timer
 {
   private:
-    std::map<std::pair<std::thread::id, std::string>,
-             std::chrono::high_resolution_clock::time_point>
+    std::map<std::pair<std::thread::id, std::string>, std::chrono::steady_clock::time_point>
         start_times;
     std::map<std::thread::id, int> thread_ids;
     std::mutex m;
     std::map<std::string, std::vector<trace_event>> trace_results;
-    std::chrono::high_resolution_clock::time_point trace_start;
+    std::chrono::steady_clock::time_point trace_start;
 
     bool trace_started = false;
 

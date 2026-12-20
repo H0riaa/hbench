@@ -15,7 +15,7 @@ timer &profiler()
 
 void timer::start(const std::string &name)
 {
-    auto now = std::chrono::high_resolution_clock::now();
+    auto now = std::chrono::steady_clock::now();
     auto id = std::this_thread::get_id();
     std::lock_guard<std::mutex> lock(m);
     if (!trace_started)
@@ -33,14 +33,14 @@ void timer::start(const std::string &name)
 
 void timer::stop(const std::string &name)
 {
-    auto end = std::chrono::high_resolution_clock::now();
+    auto end = std::chrono::steady_clock::now();
     std::lock_guard<std::mutex> lock(m);
     auto id = std::this_thread::get_id();
     auto start = start_times.at({id, name});
     int tid = thread_ids.at(id);
-    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
+    auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
     auto timestamp =
-        std::chrono::duration_cast<std::chrono::microseconds>(start - trace_start).count();
+        std::chrono::duration_cast<std::chrono::nanoseconds>(start - trace_start).count();
     if (trace_results.count(name) == 0)
     {
         trace_results[name] = std::vector<trace_event>();
@@ -62,10 +62,10 @@ void timer::report(const std::string &path)
             thread_event["name"] = name;
             thread_event["cat"] = "benchmark";
             thread_event["ph"] = "X";
-            thread_event["ts"] = event.timestamp;
-            thread_event["dur"] = event.duration;
+            thread_event["ts"] = static_cast<double>(event.timestamp_ns) / 1000.0;
+            thread_event["dur"] = static_cast<double>(event.duration_ns) / 1000.0;
             thread_event["pid"] = 1;
-            thread_event["tid"] = event.tid;
+            thread_event["tid"] = event.tid_ns;
             j["traceEvents"].push_back(thread_event);
         }
     }
