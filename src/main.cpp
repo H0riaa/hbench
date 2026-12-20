@@ -39,7 +39,7 @@ int main()
 
     HBENCH([]() { test3(5, 10000); });
     {
-        hbench::scope_timer t("scope");
+        hbench::scoped t("scope");
         int q = 0;
         for (int i = 0; i < 1000; i++)
         {
@@ -60,7 +60,7 @@ int main()
             {
                 for (int i = 0; i < 100; i++)
                 {
-                    hbench::scope_timer s("thread test");
+                    hbench::scoped s("thread test");
                     test2(100000);
                 }
             });

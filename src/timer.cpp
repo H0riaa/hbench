@@ -65,7 +65,7 @@ void timer::report(const std::string &path)
             thread_event["ts"] = static_cast<double>(event.timestamp_ns) / 1000.0;
             thread_event["dur"] = static_cast<double>(event.duration_ns) / 1000.0;
             thread_event["pid"] = 1;
-            thread_event["tid"] = event.tid_ns;
+            thread_event["tid"] = event.tid;
             j["traceEvents"].push_back(thread_event);
         }
     }

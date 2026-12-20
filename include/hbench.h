@@ -16,7 +16,7 @@ struct trace_event
 {
     long long timestamp_ns;
     long long duration_ns;
-    int tid_ns;
+    int tid;
 };
 
 class timer
@@ -51,17 +51,17 @@ class timer
     void report(const std::string &path);
 };
 timer &profiler();
-class scope_timer
+class scoped
 {
   private:
     std::string name;
 
   public:
-    explicit scope_timer(const std::string &timer_name)
+    explicit scoped(const std::string &timer_name)
     {
         name = timer_name;
         profiler().start(name);
     }
-    ~scope_timer() { profiler().stop(name); }
+    ~scoped() { profiler().stop(name); }
 };
 } // namespace hbench
