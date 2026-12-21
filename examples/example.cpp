@@ -5,7 +5,7 @@
 
 void test()
 {
-    volatile int x = 0;
+    int x = 0;
 
     for (int i = 0; i < 100000; i++)
     {
@@ -16,7 +16,7 @@ void test()
 
 void test2(int a)
 {
-    volatile int x = 0;
+    int x = 0;
     for (int i = 0; i < a; i++)
     {
         x++;
@@ -26,7 +26,7 @@ void test2(int a)
 
 void test3(int a, int b)
 {
-    volatile int s = 0;
+    int s = 0;
     for (int i = 0; i < b; i++)
     {
         s += a;
