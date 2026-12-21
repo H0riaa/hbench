@@ -1,156 +1,61 @@
 # hbench
 
-**hbench** is a lightweight C++ profiling and benchmarking library designed to measure code execution time. It provides a simple API for function benchmarking, manual profiling, and RAII-based scoped timers.
-
-It uses `std::chrono` high-resolution clocks for accurate measurements and exports benchmark results as a Perfetto-compatible JSON trace.
-
-## Features
-
-- Function benchmarking (`HBENCH()`)
-- Manual profiling (`HSTART()` / `HSTOP()`)
-- RAII scoped timer
-- High-resolution timing using `std::chrono`
-- Perfetto-compatible JSON trace export
-- Individual timing events for each benchmark execution
-- Measurements stored in microseconds (`us`)
-
-## Requirements
-
-- C++23
-- CMake 4.4.2
-
-## Cross-platform Support
-
-- Windows (MSVC)
-- Linux (GCC/g++)
-
-## Tools
-
-- CMake
-- clang-format
-- nlohmann/json
-
-## Visualization
-
-- Perfetto
-
-## Usage
-
-Include the library header:
+A small C++17 instrumentation profiler and microbenchmark library that exports Chrome Trace Event JSON for [Perfetto](https://ui.perfetto.dev/).
 
 ```cpp
 #include "hbench.h"
-```
+#include <thread>
 
-Then use one of the available profiling methods:
+void load_level() { /* ... */ }
+void sort_numbers(int n) { /* ... */ }
 
-## Function benchmarking
-* For functions without parameters, directly use `HBENCH()`:
-
-```cpp
-HBENCH(test);
-```
-
-* For functions that require parameters, use a **lambda**:
-```HBENCH([&]() { test2(g); });```
-
-`HBENCH()` performs a warmup phase followed by 1000 timed executions
-
-## Manual profiling
-```cpp
-HSTART("test");
-
-    // code to profile
-
-HSTOP("test");
-```
-
-`HSTART()` and `HSTOP()` measure the execution time of the code between them
-## RAII scoped timer
-```cpp
+int main()
 {
-    scope_timer timer("scope");
+    HBENCH(load_level);                        // 100 warmup + 1000 recorded runs
+    HBENCH([] { sort_numbers(10000); });       // functions with arguments: wrap in a lambda
 
-    // code to profile
-}
-```
-The timer automatically starts when the object is created and stops when it goes out of scope.
-## Output
-After running the benchmarks, hbench automatically generates a `results.json` file containing a **Perfetto-compatible** trace.
+    {
+        hbench::scoped zone("startup");        // RAII zone, name required, closed at }
+        load_level();
+    }
 
-Each benchmark execution is stored as an individual trace event containing:
+    std::thread worker([] {
+        hbench::scoped zone("worker");         // zones work from any thread
+        sort_numbers(10000);
+    });
+    worker.join();
 
-* Event name
-* Timestamp
-* Duration
-* Process ID
-* Thread ID
-
-All timing measurements are stored in microseconds (`us`).
-
-
-## Example
-```cpp
-{
-    "traceEvents": [
-        {
-            "name": "test2",
-            "cat": "benchmark",
-            "ph": "X",
-            "ts": 292293,
-            "dur": 264,
-            "pid": 1,
-            "tid": 1
-        },
-        {
-            "name": "test2",
-            "cat": "benchmark",
-            "ph": "X",
-            "ts": 292560,
-            "dur": 298,
-            "pid": 1,
-            "tid": 1
-        }
-    ]
+    hbench::profiler().report("results.json");     // once, after all threads are done
 }
 ```
 
-Each `traceEvent` represents one execution of the benchmark.
+Open `results.json` in [ui.perfetto.dev](https://ui.perfetto.dev/): every run is a separate slice, one track per thread.
 
-The trace contains 1000 individual timing events.
+## Features
 
-## Perfetto
+- `HBENCH(fn)`: warmup, then one trace event per iteration, so the full distribution is visible, not just a mean.
+- `hbench::scoped`: RAII zones, usable from any thread, nestable as long as nested zones have different names.
+- `std::chrono::steady_clock`, nanosecond resolution (written as fractional µs).
+- Output in Chrome Trace Event format (`"ph": "X"` complete events), readable by Perfetto and `chrome://tracing`.
 
-The generated `results.json` file can be opened using the [Perfetto UI](https://ui.perfetto.dev/)
+## Integration
 
-Open the Perfetto UI and load `results.json` using **Open Trace** or by **dragging and dropping** the file into the interface
+Add `include/` to your include path and compile `src/timer.cpp` with your project. Link a threads library on Linux (`Threads::Threads` in CMake). Call `report` once, at shutdown.
 
-## Building
+## Limitations
 
-hbench uses **CMake** for building.
+- Warmup and iteration counts are fixed at 100 / 1000.
+- Every zone takes a global mutex on `start` and `stop`, which adds overhead and serializes threads.
+- Events are kept in memory until `report` is called.
 
-1. Create a build directory:
+## Building the example
+
+C++17, CMake 3.20+. GCC and Clang on Linux, MSVC on Windows.
+
 ```
-mkdir build
-cd build
+cmake -S . -B build
+cmake --build build
+cd build && ./hbench
 ```
 
-2. Configure the project:
-```
-cmake ..
-```
-
-3. Build the library:
-```
-cmake --build .
-```
-## Run
-
-### Windows
-```
-.\Debug\hbench.exe
-```
-### Linux
-```
-./hbench
-```
+[nlohmann/json](https://github.com/nlohmann/json) is bundled in `include/json.hpp`. See [ROADMAP.md](ROADMAP.md) for planned work.
