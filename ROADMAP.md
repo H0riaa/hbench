@@ -20,8 +20,8 @@ Next steps for hbench, in the order I'd do them. Each item is meant to be one sm
   `steady_clock` never goes backwards. Anything under 1 µs currently shows as `0`. Write `ts` / `dur` as `ns / 1000.0`.
 - [x] **Assign the thread number in `start()`**, not in `stop()`. The id should exist as soon as the thread records anything.
 - [x] **`report(path)`**: let the user choose the output file. Use `dump()` without indentation, because the file gets large fast.
-- [ ] **Split the build**: `add_library(hbench src/timer.cpp)` + `examples/example.cpp` linked against it.
-- [ ] **Fix the README**: it says C++23 and CMake 4.4.2, but the project uses C++17 and CMake 3.20+.
+- [x] **Split the build**: `add_library(hbench src/timer.cpp)` + `examples/example.cpp` linked against it.
+- [x] **Fix the README**: it says C++23 and CMake 4.4.2, but the project uses C++17 and CMake 3.20+.
 
 ## 3. Add
 
