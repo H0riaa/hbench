@@ -5,12 +5,11 @@ project(hbench)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-include_directories(include)
-
-add_executable(
-    hbench
-    src/main.cpp
-    src/timer.cpp
-)
 find_package(Threads REQUIRED)
-target_link_libraries(hbench PRIVATE Threads::Threads)
+
+add_library(hbench src/timer.cpp)
+target_include_directories(hbench PUBLIC include)
+target_link_libraries(hbench PUBLIC Threads::Threads)
+
+add_executable(example examples/example.cpp)
+target_link_libraries(example PRIVATE hbench)
