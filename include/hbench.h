@@ -6,6 +6,9 @@
 #include <string>
 #include <thread>
 #include <vector>
+#if defined(_msc_ver)
+#include <intrin.h>
+#endif
 
 #define HBENCH(func) hbench::profiler().time(func, #func)
 
@@ -18,6 +21,16 @@ struct trace_event
     long long duration_ns;
     int tid;
 };
+
+template <typename T> inline void do_not_optimize(const T &value)
+{
+#if defined(_MSC_VER)
+    (void)*reinterpret_cast<const volatile char *>(&value);
+    _readWriteBarrier();
+#else
+    asm volatile("" : : "r,m"(value) : "memory");
+#endif
+}
 
 class timer
 {

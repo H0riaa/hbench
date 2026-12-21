@@ -10,6 +10,7 @@ void test()
     for (int i = 0; i < 100000; i++)
     {
         x += rand();
+        hbench::do_not_optimize(x);
     }
 }
 
@@ -19,6 +20,7 @@ void test2(int a)
     for (int i = 0; i < a; i++)
     {
         x++;
+        hbench::do_not_optimize(x);
     }
 }
 
@@ -28,6 +30,7 @@ void test3(int a, int b)
     for (int i = 0; i < b; i++)
     {
         s += a;
+        hbench::do_not_optimize(s);
     }
 }
 

@@ -16,7 +16,7 @@ Next steps for hbench, in the order I'd do them. Each item is meant to be one sm
   A bare `scoped` in the global namespace is too generic and will collide with user code.
 - [x] **Move everything into `namespace hbench`**, including the global `h` (e.g. `hbench::profiler()`). Right now `h`, `timer` and `trace_event` are global names.da
 - [x] **Add `#pragma once`** to `hbench.h`.
-- [x] **`steady_clock` + nanoseconds** instead of `high_resolution_clock` + microseconds.
+- [x] **`steady_clock` + nanoseconds** in stead of `high_resolution_clock` + microseconds.
   `steady_clock` never goes backwards. Anything under 1 µs currently shows as `0`. Write `ts` / `dur` as `ns / 1000.0`.
 - [x] **Assign the thread number in `start()`**, not in `stop()`. The id should exist as soon as the thread records anything.
 - [x] **`report(path)`**: let the user choose the output file. Use `dump()` without indentation, because the file gets large fast.
