@@ -27,7 +27,7 @@ Next steps for hbench, in the order I'd do them. Each item is meant to be one sm
 
 - [ ] **Memory profiling** (see below).
 - [ ] **Console statistics** after a benchmark: min, median, average, max, standard deviation.
-- [ ] **`hbench::do_not_optimize(x)`**: with `-O2` the compiler deletes loops whose result is unused (e.g. `test2`), and you end up measuring nothing.
+- [x] **`hbench::do_not_optimize(x)`**: with `-O2` the compiler deletes loops whose result is unused (e.g. `test2`), and you end up measuring nothing.
 - [ ] **Configurable iterations / warmup** for `HBENCH` instead of the hard-coded 100 / 1000.
 - [ ] **Thread names**: `hbench::set_thread_name("worker 1")`, written as `"ph": "M"` metadata events so Perfetto shows names instead of numbers.
 - [ ] **Compile-time off switch**: when `HBENCH_ENABLE` is not defined, every macro and `scoped` compiles to nothing, so instrumentation can stay in release code at zero cost.

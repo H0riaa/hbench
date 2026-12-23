@@ -36,7 +36,7 @@ void test3(int a, int b)
 
 int main()
 {
-    HBENCH(test);
+    HBENCH_N(test, 10, 100);
 
     HBENCH([]() { test2(100000); });
 

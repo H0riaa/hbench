@@ -11,6 +11,7 @@
 #endif
 
 #define HBENCH(func) hbench::profiler().time(func, #func)
+#define HBENCH_N(func, warmup, runs) hbench::profiler().time(func, #func, warmup, runs)
 
 namespace hbench
 {
@@ -47,14 +48,14 @@ class timer
   public:
     void start(const std::string &name);
     void stop(const std::string &name);
-    template <typename Func> void time(Func func, const std::string &name)
+    template <typename Func>
+    void time(Func func, const std::string &name, int warmup = 100, int runs = 1000)
     {
-        const int warmup = 100;
         for (int i = 0; i < warmup; i++)
         {
             func();
         }
-        for (int i = 0; i < 1000; i++)
+        for (int i = 0; i < runs; i++)
         {
             start(name);
             func();
