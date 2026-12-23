@@ -55,7 +55,7 @@ C++17, CMake 3.20+. GCC and Clang on Linux, MSVC on Windows.
 ```
 cmake -S . -B build
 cmake --build build
-cd build && ./hbench
+cd build && ./example
 ```
 
 [nlohmann/json](https://github.com/nlohmann/json) is bundled in `include/json.hpp`. See [ROADMAP.md](ROADMAP.md) for planned work.
