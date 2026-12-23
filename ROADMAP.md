@@ -32,7 +32,7 @@ Next steps for hbench, in the order I'd do them. Each item is meant to be one sm
 - [ ] **Thread names**: `hbench::set_thread_name("worker 1")`, written as `"ph": "M"` metadata events so Perfetto shows names instead of numbers.
 - [ ] **Compile-time off switch**: when `HBENCH_ENABLE` is not defined, every macro and `scoped` compiles to nothing, so instrumentation can stay in release code at zero cost.
 - [ ] **Tests + CI**: a few tests for start/stop, nesting, threads and JSON output; a GitHub Actions workflow building on Linux (GCC, Clang) and Windows (MSVC).
-- [ ] **LICENSE** (e.g. MIT). Without one, nobody is legally allowed to use the code.
+- [x] **LICENSE** (e.g. MIT). Without one, nobody is legally allowed to use the code.
 
 ## Memory profiling
 
