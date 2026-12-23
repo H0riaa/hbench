@@ -1,5 +1,7 @@
 #include "hbench.h"
 #include "json.hpp"
+#include <algorithm>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 
@@ -79,4 +81,40 @@ void timer::report(const std::string &path)
     output_file << j.dump();
 }
 
+void timer::print_stats(const std::string &name, int runs)
+{
+    if (runs <= 0)
+    {
+        return;
+    }
+
+    std::vector<double> durations;
+    {
+        std::lock_guard<std::mutex> lock(m);
+        const auto &events = trace_results.at(name);
+        for (size_t i = events.size() - size_t(runs); i < events.size(); i++)
+        {
+            durations.push_back(static_cast<double>(events[i].duration_ns) / 1000.0);
+        }
+    }
+
+    std::sort(durations.begin(), durations.end());
+    double sum = 0;
+    for (double x : durations)
+    {
+        sum += x;
+    }
+    const double count = static_cast<double>(durations.size());
+    double mean = sum / count;
+    double var = 0;
+    for (double x : durations)
+    {
+        var += (x - mean) * (x - mean);
+    }
+    double stddev = std::sqrt(var / static_cast<double>(durations.size()));
+
+    std::cout << name << ": min " << durations.front() << " us, median "
+              << durations[durations.size() / 2] << " us, mean " << mean << " us, max "
+              << durations.back() << " us, stddev " << stddev << " us\n";
+}
 } // namespace hbench

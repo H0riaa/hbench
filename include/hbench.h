@@ -42,6 +42,8 @@ class timer
     std::map<std::string, std::vector<trace_event>> trace_results;
     std::chrono::steady_clock::time_point trace_start;
 
+    void print_stats(const std::string &name, int runs);
+
     bool trace_started = false;
 
   public:
@@ -60,7 +62,9 @@ class timer
             func();
             stop(name);
         }
+        print_stats(name, runs);
     }
+
     void report(const std::string &path);
 };
 timer &profiler();
