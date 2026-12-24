@@ -4,6 +4,7 @@
 #include <cmath>
 #include <fstream>
 #include <iostream>
+#include <thread>
 
 using json = nlohmann::ordered_json;
 
@@ -25,11 +26,7 @@ void timer::start(const std::string &name)
         trace_start = now;
         trace_started = true;
     }
-    if (thread_ids.count(id) == 0)
-    {
-        int next = static_cast<int>(thread_ids.size()) + 1;
-        thread_ids[id] = next;
-    }
+    thread_number(id);
     start_times[{id, name}] = now;
 }
 
@@ -51,6 +48,23 @@ void timer::stop(const std::string &name)
     trace_results[name].push_back({timestamp, duration, tid});
 }
 
+int timer::thread_number(std::thread::id id)
+{
+    if (thread_ids.count(id) == 0)
+    {
+        int next = thread_ids.size() + 1;
+        thread_ids[id] = next;
+    }
+    return thread_ids[id];
+}
+
+void timer::set_thread_name(const std::string &name)
+{
+    auto id = std::this_thread::get_id();
+    std::lock_guard<std::mutex> lock(m);
+    thread_names[thread_number(id)] = name;
+}
+
 void timer::report(const std::string &path)
 {
     json j;
@@ -70,6 +84,17 @@ void timer::report(const std::string &path)
             thread_event["tid"] = event.tid;
             j["traceEvents"].push_back(thread_event);
         }
+    }
+
+    for (auto &pair : thread_names)
+    {
+        json thread_name_event;
+        thread_name_event["name"] = "thread_name";
+        thread_name_event["ph"] = "M";
+        thread_name_event["pid"] = 1;
+        thread_name_event["tid"] = pair.first;
+        thread_name_event["args"]["name"] = pair.second;
+        j["traceEvents"].push_back(thread_name_event);
     }
 
     std::ofstream output_file(path);

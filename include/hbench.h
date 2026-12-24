@@ -41,6 +41,8 @@ class timer
     std::mutex m;
     std::map<std::string, std::vector<trace_event>> trace_results;
     std::chrono::steady_clock::time_point trace_start;
+    std::map<int, std::string> thread_names;
+    int thread_number(std::thread::id id);
 
     void print_stats(const std::string &name, int runs);
 
@@ -49,6 +51,7 @@ class timer
   public:
     void start(const std::string &name);
     void stop(const std::string &name);
+    void set_thread_name(const std::string &name);
     template <typename Func>
     void time(Func func, const std::string &name, int warmup = 100, int runs = 1000)
     {
@@ -68,6 +71,8 @@ class timer
     void report(const std::string &path);
 };
 timer &profiler();
+inline void set_thread_name(const std::string &name) { profiler().set_thread_name(name); }
+
 class scoped
 {
   private:
