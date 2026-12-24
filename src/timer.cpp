@@ -52,7 +52,7 @@ int timer::thread_number(std::thread::id id)
 {
     if (thread_ids.count(id) == 0)
     {
-        int next = thread_ids.size() + 1;
+        int next = static_cast<int>(thread_ids.size()) + 1;
         thread_ids[id] = next;
     }
     return thread_ids[id];
