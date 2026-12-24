@@ -36,6 +36,7 @@ void test3(int a, int b)
 
 int main()
 {
+    hbench::set_thread_name("main");
     HBENCH_N(test, 10, 100);
 
     HBENCH([]() { test2(100000); });
@@ -59,8 +60,9 @@ int main()
     for (int t = 0; t < 4; t++)
     {
         workers.emplace_back(
-            [&]()
+            [t]()
             {
+                hbench::set_thread_name("worker " + std::to_string(t + 1) + ":");
                 for (int i = 0; i < 100; i++)
                 {
                     hbench::scoped s("thread test");
